@@ -214,9 +214,9 @@
             <label>🎁 選擇內餡：</label>
             <select id="fillingType">
                 <option value="pistachio" data-color="#a5d6a7" selected>💚 開心果綠</option>
-                <option value="mint" data-color="#81d4fa">💙 薄荷巧克力</option>
+                <option value="mint" data-color="#81d4fa">🩵 薄荷巧克力</option>
                 <option value="custard" data-color="#fff9c4">💛 吉士米黃</option>
-                <option value="doublechoco" data-color="#3e2723">🟤 雙重巧克力</option>
+                <option value="doublechoco" data-color="#3e2723">🤎 雙重巧克力</option>
             </select>
         </div>
 
@@ -343,10 +343,10 @@
                     ratingTxt = "👻 哇！我棉花糖皮呢？！";
                     ratingCol = "#9e9e9e"; // 灰色
                 } else if (fillingLevel <= 2) {
-                    ratingTxt = "👎 黑心商家 (偷工減料！) 😡";
+                    ratingTxt = "👎 食屎啦黑心商家 Threads見😡";
                     ratingCol = "red";
                 } else if (fillingLevel >= 10 && choco >= 80 && marsh >= 8) {
-                    ratingTxt = "💎 良心賣家 (完美杜拜味！) 🏆";
+                    ratingTxt = "💎 良心賣家 (韓國cafe真傳！) 🏆";
                     ratingCol = "green";
                 } else if (fillingType.value === 'doublechoco' && choco >= 70 && fillingLevel >= 7) {
                     ratingTxt = "🍩 雙重巧克力之鬼！👹";
@@ -360,185 +360,6 @@
                 rating.style.color = ratingCol;
 
             }, 1800); // 延長一點模擬烘焙感
-        }
-
-        function closeModal() {
-            document.getElementById('overlay').style.display = 'none';
-        }
-    </script>
-</body>
-</html>            border: 4px solid var(--dark-pink);
-            border-radius: 10px;
-            box-shadow: 8px 8px 0px rgba(240, 98, 146, 0.2);
-            width: 320px;
-        }
-
-        .control-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        /* 像素風拉桿自定義 */
-        input[type=range] {
-            width: 100%;
-            cursor: pointer;
-        }
-
-        /* 像素風按鈕 */
-        button {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--dark-pink);
-            color: white;
-            border: none;
-            border-bottom: 5px solid #ad1457;
-            font-family: var(--pixel-font);
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.1s;
-        }
-
-        button:active {
-            border-bottom: 2px solid #ad1457;
-            transform: translateY(3px);
-        }
-
-        /* 彈窗樣式 */
-        #overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 10;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .modal {
-            background: white;
-            padding: 20px;
-            border: 5px solid #555;
-            max-width: 80%;
-        }
-
-        .pixel-art-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin: 20px 0;
-        }
-
-        .pixel-cookie {
-            width: 80px;
-            height: 80px;
-            border: 2px solid #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #eee;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .rating-text {
-            font-weight: bold;
-            font-size: 1.5rem;
-            margin: 10px 0;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>w21의 두쫀쿠 BAKERY</h1>
-
-    <div class="bakery-box">
-        <div class="control-group">
-            <label>🍫 巧克力濃度: <span id="chocoVal">50</span>%</label>
-            <input type="range" id="choco" min="10" max="90" value="50" step="10">
-        </div>
-
-        <div class="control-group">
-            <label>💚 開心果餡料量 (1-10): <span id="fillingVal">5</span></label>
-            <input type="range" id="filling" min="1" max="10" value="5">
-        </div>
-
-        <div class="control-group">
-            <label>🤍 棉花糖皮厚度 (1-10): <span id="marshVal">5</span></label>
-            <input type="range" id="marsh" min="1" max="10" value="5">
-        </div>
-
-        <button onclick="bakeCookie()">開始烘焙！</button>
-    </div>
-
-    <div id="overlay">
-        <div class="modal" id="modalContent">
-            <h2 id="statusText">烘焙中...</h2>
-            <div id="resultContent" style="display:none;">
-                <div class="pixel-art-container">
-                    <div id="cookieFull" class="pixel-cookie">完整DJK</div>
-                    <div id="cookieCut" class="pixel-cookie">橫切面</div>
-                </div>
-                <p class="rating-text" id="rating"></p>
-                <p id="congratsText">恭喜！</p>
-                <button onclick="closeModal()" style="font-size:0.8rem; padding:5px;">再做一個</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // 即時顯示數值
-        const inputs = ['choco', 'filling', 'marsh'];
-        inputs.forEach(id => {
-            document.getElementById(id).oninput = function() {
-                document.getElementById(id + 'Val').innerText = this.value;
-            };
-        });
-
-        function bakeCookie() {
-            const overlay = document.getElementById('overlay');
-            const statusText = document.getElementById('statusText');
-            const resultContent = document.getElementById('resultContent');
-            const rating = document.getElementById('rating');
-
-            const choco = document.getElementById('choco').value;
-            const filling = document.getElementById('filling').value;
-
-            overlay.style.display = 'flex';
-            statusText.innerText = "烘焙中...";
-            resultContent.style.display = 'none';
-
-            // 模擬烘焙時間
-            setTimeout(() => {
-                statusText.innerText = "烘焙完成！";
-                resultContent.style.display = 'block';
-
-                // 巧克力顏色邏輯
-                const brightness = 100 - choco;
-                const cookieColor = `rgb(${brightness * 1.5}, ${brightness}, ${brightness * 0.5})`;
-                document.getElementById('cookieFull').style.backgroundColor = cookieColor;
-                document.getElementById('cookieCut').style.backgroundColor = cookieColor;
-
-                // 評價邏輯
-                if (filling <= 2) {
-                    rating.innerText = "👎 黑心商家 (餡也太少了吧！)";
-                    rating.style.color = "red";
-                } else if (filling >= 9) {
-                    rating.innerText = "💎 良心賣家 (太回本了！)";
-                    rating.style.color = "green";
-                } else {
-                    rating.innerText = "😊 標準杜拜曲奇";
-                    rating.style.color = "orange";
-                }
-            }, 1500);
         }
 
         function closeModal() {
